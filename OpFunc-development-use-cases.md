@@ -7,15 +7,15 @@
 ## Case 2: Target op does not match an existing DDL, but it is easy to define a new DDL
 * You can first try to define a new DDL in DeepTools
     * Define a DDL in DeepTools, then try Case 1.
-    * [Examples - equal, notequal](https://github.com/torch-spyre/wiki/Case-2-examples)
+    * [Examples - equal, notequal](https://github.com/torch-spyre/torch-spyre/wiki/Case-2-examples)
 
 ## Case 3: Target op can be implemented using multiple DDLs
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
     * A. If upstream decomposition works, use it and try Case 1. 
-        * [Example - softmax](https://github.com/torch-spyre/wiki/Case-3-softmax)
+        * [Example - softmax](https://github.com/torch-spyre/torch-spyre/wiki/Case-3-softmax)
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
-            * [Example - layernorm](https://github.com/torch-spyre/wiki/Case-3-layernorm)
+            * [Example - layernorm](https://github.com/torch-spyre/torch-spyre/wiki/Case-3-layernorm)
         * If it is still too difficult, try Case 5.
 
 ## Case 4: Target op handles data operation
