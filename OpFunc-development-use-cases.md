@@ -2,7 +2,7 @@
 * You can just use the DDL in torch-spyre
     * Register the target op in torch-spyre
         * Disable the upstream decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
-    * [Examples - gelu, mean, mul](https://github.com/torch-spyre/wiki/Case-1-examples)
+    * [Examples - gelu, mean, mul](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples)
 
 ## Case 2: Target op does not match an existing DDL, but it is easy to define a new DDL
 * You can first try to define a new DDL in DeepTools
