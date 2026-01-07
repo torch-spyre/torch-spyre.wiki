@@ -27,3 +27,11 @@
 ## Case 5: CPU fallback
 * If it turned out compiling the target op is difficult, you can define CPU fallback (1. sin, cos, arange, new_ones,  2. full->fill->cpu fallback)
     * Define an eager CPU fallback in torch_spyre/fallbacks.py
+
+## Case 5: CPU fallback
+If compiling the target operation is too complex or not feasible, you can implement a CPU fallback. This ensures the operation runs correctly by falling back to CPU execution when necessary.
+
+Torch Inductor provides an implicit fallback mechanism to eager operations. If we define eager ops that run on CPU instead of Spyre, the compiled target ops will automatically fall back to CPU via this mechanism.
+
+  * [Examples - sin, cos, arange, etc](https://github.com/torch-spyre/torch-spyre/blob/a37449886c2afb2e4ad4dd406284480b65e60927/torch_spyre/fallbacks.py#L202-L220)
+  * Refer to the comments in [torch_spyre/fallbacks.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/fallbacks.py) for detailed guidance.
