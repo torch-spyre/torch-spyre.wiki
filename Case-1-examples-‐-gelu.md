@@ -173,12 +173,12 @@ You can find `ops.gelu(load)` in the loop body. This is the invocation of the fu
         return PointwiseOp("gelu", [x])
 ```
 
-The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kernel spec.
+The string "gelu" in PointwiseOp("gelu", [x]) is used in the subsequent lowering step toward the kernel spec.
 
 6. Check Spyre kernel spec
 
-Find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR, done by [spyre_kernel.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py). You can see op specified as `gelu`, dimensions, args, etc. SDSC is given as `sdsc_fused_gelu_0`. 
 
+Find output_code.py in the torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR, performed by [spyre_kernel.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py). In this file, you can see the op specified as `gelu`, along with its dimensions, arguments, and other details. The SDSC is given as `sdsc_fused_gelu_0`.
 
 ```
 sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
@@ -198,9 +198,10 @@ sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
 
 7. Check SDSC (sdsc.json)
 
-Find sdsc_fused_gelu_0 directory in /tmp/torchinductor_*/, in which sdsc.json is created. This is the connection point with DeepTools DDL using the name `gelu`.
+Find the sdsc_fused_gelu_0 directory under /tmp/torchinductor_*/, where sdsc.json is generated. This serves as the connection point to the DeepTools DDL via the name `gelu`.
 
-SDSC construction is done by [codegen part](https://github.com/torch-spyre/torch-spyre/tree/main/torch_spyre/_inductor/codegen).
+SDSC construction is handled by the [codegen component](https://github.com/torch-spyre/torch-spyre/tree/main/torch_spyre/_inductor/codegen).
+
 
 ```
 {
