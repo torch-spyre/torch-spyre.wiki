@@ -142,3 +142,15 @@ Find the sdsc_fused_mul_0 directory under /tmp/torchinductor_*/.
     ],
 
 ```
+
+
+Overall compilation flow
+
+<p align="center">
+  <img
+    width="180"
+    alt="Overall Flow of SDSC Generation"
+    src="https://github.com/user-attachments/assets/1bae2b1d-1db2-48b7-95cf-76b89513cf2b"
+  />
+</p>
+
