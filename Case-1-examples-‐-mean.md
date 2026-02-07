@@ -29,3 +29,16 @@ cpu_delta = torch.abs(compiled_result - cpu_result).max()
 print(f"Max delta Compiled Spyre vs. CPU: {cpu_delta}")
 ```
 
+Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
+```
+TORCH_COMPILE_DEBUG=1 python gelu.py
+```
+You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it shows that torch.mean is translated to torch.ops.aten.mean.dim.
+
+```
+class <lambda>(torch.nn.Module):
+    def forward(self, arg0_1: "f16[128, 64]"):
+         # File: /home/horie/dt-inductor/torch-spyre/examples/mean.py:13 in <lambda>, code: compiled = torch.compile(lambda a: torch.mean(a, dim=0))
+        mean: "f16[64]" = torch.ops.aten.mean.dim(arg0_1, [0]);  arg0_1 = None
+        return (mean,)
+```
