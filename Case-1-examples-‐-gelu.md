@@ -168,7 +168,7 @@ The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kerne
 
 6. Check Spyre kernel spec
 
-Find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc.
+Find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc. SDSC is given as `sdsc_fused_gelu_0`.
 
 ```
 sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
@@ -184,4 +184,20 @@ sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
         ]
     )
 )
+```
+
+7. Check SDSC (sdsc.json)
+
+Find sdsc_fused_gelu_0 directory in /tmp/torchinductor_*/, in which sdsc.json is created. This is the connection point with DeepTools DDL using the name `gelu`.
+
+```
+{
+  "gelu": {
+    "sdscFoldProps_": [
+      {
+        "factor_": 1,
+        "label_": "time"
+      }
+    ],
+      :
 ```
