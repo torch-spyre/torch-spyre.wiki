@@ -183,7 +183,7 @@ class op0_loop_body:
 
 It is something like:
 ```
-or p0 in range(512):
+for p0 in range(512):
     for p1 in range(1024):
         index = 1024 * p0 + p1
         val = load(x, index)           # load an element from x with index 
