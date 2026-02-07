@@ -4,13 +4,9 @@
 
 ### 2. Check if target op is decomposed into sub ops. 
 
-Mul is not decomposed.　Let's check it using mul.py:
+Mul is not decomposed.　Let's check it using [mul.py](https://github.com/torch-spyre/torch-spyre/blob/main/examples/mul.py):
 ```
-import torch
-
-DEVICE = torch.device("spyre")
-torch.manual_seed(0xAFFE)
-
+      :
 x = torch.rand(128, 64, dtype=torch.float16)
 y = torch.rand(128, 64, dtype=torch.float16)
 
@@ -21,13 +17,7 @@ y_device = y.to(DEVICE)
 
 compiled = torch.compile(lambda a, b: torch.mul(a, b))
 compiled_result = compiled(x_device, y_device).cpu()
-
-print(f"CPU result\n{cpu_result}")
-print(f"Spyre Compiled result\n{compiled_result}")
-cpu_delta = torch.abs(compiled_result - cpu_result).max()
-
-print(f"Max delta Compiled Spyre vs. CPU: {cpu_delta}")
-
+      :
 ```
 
 Run mul.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
