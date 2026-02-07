@@ -206,4 +206,5 @@ SDSC construction is done by [codegen part](https://github.com/torch-spyre/torch
 ```
 
 Overall flow of sdsc gen
-<img width="128" height="512" alt="image" src="https://github.com/user-attachments/assets/388b2fdb-2426-42e6-b750-9a321e393ea9" />
+
+<img width="128" height="512" alt="image" src="https://github.com/user-attachments/assets/ec8658b2-236b-49b0-b770-e3633380e6b5" />
