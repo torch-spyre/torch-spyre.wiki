@@ -33,7 +33,7 @@ class <lambda>(torch.nn.Module):
 
 3. Register an op
 
-Register [op func](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L129-L131) as a function in SpyreOpFuncs class.
+Define [op func](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89-L215) as a function in SpyreOpFuncs class.
 
 ```
     @staticmethod
