@@ -133,21 +133,18 @@ def lower_gelu(x, approximate="none"):
 This is the lowering rule for a spyre gelu op. It builds a pointwise kernel that evaluates gelu element‑wise over the input tensor.
 
 - ranges=x.get_size() defines the iteration domain
-
 - Index in inner_fn is the multi‑dimensional coordinate within the iteration domain defined by the "ranges". Ranges specifies the shape of the pointwise computation, and index is the current position inside that shape. For example, this is equivalent to a nested loop like:
 
 ```
-for i0 in range(d0):
-    for i1 in range(d1):
+for i0 in ranges(d0):
+    for i1 in ranges(d1):
         ...
-            for in in range(dn):
+            for in in ranges(dn):
                 value = inner_fn((i0, i1, ..., in))
 
 ```
-
-- lowering.ops_wrapper(torch.ops.spyre.gelu.__name__) retrieves the canonical op name ("gelu") and wraps it into the callable that implements the elementwise GELU. This keeps the lowering generic and keyed by the op’s registered name rather than hard-coding a function symbol.
-
-
+- x.make_loader() returns a callable that loads a single element of x. 
+- lowering.ops_wrapper(torch.ops.spyre.gelu.__name__) retrieves the op name and wraps it into the callable that implements the gelu.
 
 You can check the lowering result in ir_pre_fusion.txt in the torch_compile_debug directory.
 
@@ -184,7 +181,19 @@ class op0_loop_body:
         return store
 ```
 
-You can find `ops.gelu(load)` in the loop body. This is the invocation of the function defined in step 3:
+In C stype, it is something like:
+```
+for (p0 = 0; p0 < 512; p0++) {
+    for (p1 = 0; p1 < 1024; p1++) {
+        index = p0 * 1024 + p1;
+        // load
+        // gelu
+        // store
+    }
+}
+```
+
+`ops.gelu(load)` is the invocation of the function defined in step 3:
 
 ```
     @staticmethod
