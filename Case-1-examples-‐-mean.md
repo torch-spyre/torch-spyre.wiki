@@ -33,7 +33,7 @@ Run mean.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
 ```
 TORCH_COMPILE_DEBUG=1 python mean.py
 ```
-You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it shows that torch.mean is translated to torch.ops.aten.mean.dim.
+You can find fx_graph_readable.py in the generated torch_compile_debug directory, which shows that torch.mean is translated to torch.ops.aten.mean.dim.
 
 ```
 class <lambda>(torch.nn.Module):
