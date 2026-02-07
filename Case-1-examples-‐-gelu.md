@@ -165,7 +165,7 @@ class op0_loop_body:
         return store
 ```
 
-You can find `ops.gelu(load)` in the loop body. This is the function defined in step 3.
+You can find `ops.gelu(load)` in the loop body. This is the invocation of the function defined in step 3:
 
 ```
     @staticmethod
