@@ -164,7 +164,24 @@ You can find `ops.gelu(load)` in the loop body. This is the function defined in 
         return PointwiseOp("gelu", [x])
 ```
 
-The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kernel summary.
+The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kernel spec.
 
-6. Check Spyre kernel summary
+6. Check Spyre kernel spec.
 
+You can find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc.
+
+```
+sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
+    KernelSpec(
+        op='gelu',
+        is_reduction=False,
+        dimensions=[512, 1024],
+        scales=[[1, 1], [1, 1]],
+        op_info={'core_division': [[1, 1, 1], [1, 1, 1]]},
+        args=[
+            TensorArg(is_input=True, arg_index=0, dtype=torch.float16, host_size=[512, 1024], allocation={}, device_layout=SpyreTensorLayout(device_size=[16, 512, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+            TensorArg(is_input=False, arg_index=1, dtype=torch.float16, host_size=[512, 1024], allocation={}, device_layout=SpyreTensorLayout(device_size=[16, 512, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+        ]
+    )
+)
+```
