@@ -26,7 +26,7 @@ Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
 ```
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
-You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it shows that gelu is decompsed into mul, erf and add. This is not what we want. We want to have a single gelu op in fx graph so that we can associate it with a gelu in the DDL.
+You can find fx_graph_readable.py in the generated torch_compile_debug directory, which shows that gelu is decomposed into mul, erf, and add. This is not the desired behavior. We want gelu to appear as a single op in the FX graph so that it can be directly associated with a gelu op in the DDL.
 ```
 class <lambda>(torch.nn.Module):
     def forward(self, arg0_1: "f16[512, 1024]"):
