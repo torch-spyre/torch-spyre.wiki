@@ -67,7 +67,7 @@ You can check the lowering result in ir_pre_fusion.txt in the torch_compile_debu
 
 Run
 ```
-TORCH_COMPILE_DEBUG=1 python gelu.py
+TORCH_COMPILE_DEBUG=1 python mean.py
 ```
 
 Check ir_pre_fusion.txt.
