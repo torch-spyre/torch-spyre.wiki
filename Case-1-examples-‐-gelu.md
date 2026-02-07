@@ -166,7 +166,7 @@ You can find `ops.gelu(load)` in the loop body. This is the function defined in 
 
 The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kernel spec.
 
-6. Check Spyre kernel spec.
+6. Check Spyre kernel spec
 
 You can find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc.
 
