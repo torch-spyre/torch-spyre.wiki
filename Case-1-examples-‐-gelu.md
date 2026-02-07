@@ -186,9 +186,10 @@ In C stype, it is something like:
 for (p0 = 0; p0 < 512; p0++) {
     for (p1 = 0; p1 < 1024; p1++) {
         index = p0 * 1024 + p1;
-        // load
-        // gelu
-        // store
+        val = load(x, index);       // load an element from x with index 
+        value = gelu(val);          // calc gelu
+        store(out_buf, index, value);  // store an element to out_buf with index
+
     }
 }
 ```
