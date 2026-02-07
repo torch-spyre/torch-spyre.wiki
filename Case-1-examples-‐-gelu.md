@@ -201,6 +201,31 @@ for p0 in range(512):
 
 The string "gelu" in PointwiseOp("gelu", [x]) is used in the subsequent lowering step toward the kernel spec.
 
+With the steps described so far, gelu works successfully and the results are shown:
+```
+CPU result
+tensor([[0.0451, 0.6396, 0.6504,  ..., 0.3240, 0.0468, 0.7671],
+        [0.2732, 0.6470, 0.1300,  ..., 0.0687, 0.0147, 0.2903],
+        [0.2294, 0.2271, 0.7676,  ..., 0.3748, 0.3152, 0.1531],
+        ...,
+        [0.8154, 0.5420, 0.0903,  ..., 0.2981, 0.4785, 0.0222],
+        [0.6465, 0.3945, 0.0869,  ..., 0.0815, 0.5938, 0.5562],
+        [0.1112, 0.5078, 0.4565,  ..., 0.0396, 0.6284, 0.2045]],
+       dtype=torch.float16)
+Spyre Compiled result
+tensor([[0.0451, 0.6387, 0.6494,  ..., 0.3242, 0.0468, 0.7666],
+        [0.2729, 0.6455, 0.1299,  ..., 0.0687, 0.0147, 0.2900],
+        [0.2292, 0.2271, 0.7666,  ..., 0.3745, 0.3154, 0.1531],
+        ...,
+        [0.8145, 0.5410, 0.0903,  ..., 0.2979, 0.4780, 0.0222],
+        [0.6455, 0.3936, 0.0869,  ..., 0.0814, 0.5938, 0.5557],
+        [0.1112, 0.5068, 0.4561,  ..., 0.0396, 0.6279, 0.2043]],
+       dtype=torch.float16)
+Max delta Compiled Spyre vs. CPU: 0.00146484375
+```
+
+Let's walk through the subsequent stages of the LoopLevel IR.
+
 6. Check Spyre kernel spec
 
 
