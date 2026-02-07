@@ -207,9 +207,4 @@ SDSC construction is done by [codegen part](https://github.com/torch-spyre/torch
 
 Overall flow of sdsc gen
 
-flowchart TB
-    A[Python script]
-    A -->|decomposition| B[FX Graph]
-    B -->|lowering| C[LoopLevel IR]
-    C -->|lowering| D[KernelSpec]
-    D -->|codegen| E[SDSC]
+<img width="699" height="2268" alt="image" src="https://github.com/user-attachments/assets/51da6f5f-704c-4ae6-936c-3fa02bc7c3c9" />
