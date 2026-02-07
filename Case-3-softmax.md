@@ -24,3 +24,14 @@ class <lambda>(torch.nn.Module):
         div: "f16[512, 1024]" = torch.ops.aten.div.Tensor(exp, sum_1);  exp = sum_1 = None
         return (div,)
 ```
+
+
+### Overall compilation flow
+
+<p align="center">
+  <img
+    width="180"
+    alt="Overall Flow of SDSC Generation"
+    src="https://github.com/user-attachments/assets/9ed698fe-2ef0-4cfb-8dff-b13943cfc0bf"
+  />
+</p>
