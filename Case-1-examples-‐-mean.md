@@ -44,4 +44,5 @@ class <lambda>(torch.nn.Module):
 ```
 
 
-3. Lowering
+3. Define a lowering
+
