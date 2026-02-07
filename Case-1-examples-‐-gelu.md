@@ -191,6 +191,8 @@ sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
 
 Find sdsc_fused_gelu_0 directory in /tmp/torchinductor_*/, in which sdsc.json is created. This is the connection point with DeepTools DDL using the name `gelu`.
 
+SDSC construction is done by [codegen part](https://github.com/torch-spyre/torch-spyre/tree/main/torch_spyre/_inductor/codegen).
+
 ```
 {
   "gelu": {
