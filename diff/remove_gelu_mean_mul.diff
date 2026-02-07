@@ -1,0 +1,119 @@
+diff --git a/torch_spyre/_inductor/customops.py b/torch_spyre/_inductor/customops.py
+index 34fedfc..498a481 100644
+--- a/torch_spyre/_inductor/customops.py
++++ b/torch_spyre/_inductor/customops.py
+@@ -142,19 +142,6 @@ def _(
+     return x.new_empty(x.size())
+ 
+ 
+-@torch.library.custom_op("spyre::gelu", mutates_args=(), device_types="spyre")
+-def gelu(
+-    input: torch.Tensor,
+-    approximate: str = "none",
+-) -> torch.Tensor:
+-    pass
+-
+-
+-@gelu.register_fake
+-def _(input: torch.Tensor, approximate: str = "none"):
+-    return input.new_empty(input.size())
+-
+-
+ @torch.library.custom_op("spyre::clamp", mutates_args=(), device_types="spyre")
+ def clamp(
+     input: torch.Tensor,
+diff --git a/torch_spyre/_inductor/decompositions.py b/torch_spyre/_inductor/decompositions.py
+index b2a1865..a46359c 100644
+--- a/torch_spyre/_inductor/decompositions.py
++++ b/torch_spyre/_inductor/decompositions.py
+@@ -82,21 +82,6 @@ def spyre_layer_norm(
+ 
+ torch.nn.functional.layer_norm = spyre_layer_norm
+ 
+-orig_gelu = torch.nn.functional.gelu
+-
+-
+-def spyre_gelu(
+-    input: torch.Tensor,
+-    approximate: str = "none",
+-) -> torch.Tensor:
+-    if input.device.type == "spyre":
+-        return torch.ops.spyre.gelu(input, approximate)
+-    else:
+-        return orig_gelu(input, approximate=approximate)
+-
+-
+-torch.nn.functional.gelu = spyre_gelu
+-
+ 
+ orig_softplus = torch.nn.functional.softplus
+ 
+diff --git a/torch_spyre/_inductor/lowering.py b/torch_spyre/_inductor/lowering.py
+index 3a7bd49..9095bcf 100644
+--- a/torch_spyre/_inductor/lowering.py
++++ b/torch_spyre/_inductor/lowering.py
+@@ -247,38 +247,6 @@ def lower_layernormscale(x, eps):
+     return pw
+ 
+ 
+-@register_spyre_lowering(torch.ops.aten.mean.dim)
+-def lower_mean(x, axis=None, keepdim=False, *, dtype=None):
+-    kwargs = lowering._make_reduction_inner(
+-        x, axis=axis, keepdims=keepdim, dtype=x.dtype, override_return_dtype=None
+-    )
+-    size = x.get_size()
+-    denom = torch._inductor.utils.sympy_product(size[i] for i in axis)
+-    scaling_factor = 1.0 / denom
+-    op_info = {"constants": {"scaling_factor": scaling_factor}}
+-    result = SpyreReduction.create(
+-        reduction_type="mean", input_node=x, op_info=op_info, **kwargs
+-    )
+-    result.realize()
+-    return result
+-
+-
+-@register_spyre_lowering(torch.ops.spyre.gelu)
+-def lower_gelu(x, approximate="none"):
+-    pw = Pointwise.create(
+-        device=x.get_device(),
+-        dtype=x.get_dtype(),
+-        inner_fn=lambda index: lowering.ops_wrapper(torch.ops.spyre.gelu.__name__)(
+-            x.make_loader()(index)
+-        ),
+-        ranges=x.get_size(),
+-        origin_node=x.get_origin_node(),
+-        traceback=x.get_traceback(),
+-    )
+-    pw.realize()
+-    return pw
+-
+-
+ @register_spyre_lowering(torch.ops.spyre.softplus)
+ def lower_softplus(x, beta=1.0, threshold=20.0):
+     fn = lowering.ops_wrapper(torch.ops.spyre.softplus.__name__)
+diff --git a/torch_spyre/_inductor/spyre_kernel.py b/torch_spyre/_inductor/spyre_kernel.py
+index 99e53be..98e76a6 100644
+--- a/torch_spyre/_inductor/spyre_kernel.py
++++ b/torch_spyre/_inductor/spyre_kernel.py
+@@ -127,10 +127,6 @@ class SpyreOpFuncs:
+     def ge(a, b):
+         return PointwiseOp("greaterequal", [a, b])
+ 
+-    @staticmethod
+-    def gelu(x):
+-        return PointwiseOp("gelu", [x])
+-
+     @staticmethod
+     def layernormnorm(*args):
+         return PointwiseOp("layernormnorm", list(args))
+@@ -148,10 +144,6 @@ class SpyreOpFuncs:
+     def log(x):
+         return PointwiseOp("log", [x])
+ 
+-    @staticmethod
+-    def mul(a, b):
+-        return PointwiseOp("mul", [a, b])
+-
+     @staticmethod
+     def ne(a, b):
+         return PointwiseOp("notequal", [a, b])
