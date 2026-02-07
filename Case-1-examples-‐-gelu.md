@@ -196,6 +196,31 @@ sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
 )
 ```
 
+
+Additionally, output_code.py includes the runner code, which contains a call to `sdsc_fused_gelu_0.run(arg0_1, buf0)`. The `run` function is defined in the [runtime component](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/runtime/kernel_runner.py#L36).
+
+```
+class Runner:
+    def __init__(self, partitions):
+        self.partitions = partitions
+
+    def recursively_apply_fns(self, fns):
+        new_callables = []
+        for fn, c in zip(fns, self.partitions):
+            new_callables.append(fn(c))
+        self.partitions = new_callables
+
+    def call(self, args):
+        arg0_1, = args
+        args.clear()
+        assert_size_stride(arg0_1, (512, 1024), (1024, 1))
+        buf0 = spyre_empty_with_layout((512, 1024), (1024, 1), torch.float16, SpyreTensorLayout(device_size=[16, 512, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16))
+        # [Provenance debug handles] sdsc_fused_gelu_0:1
+        sdsc_fused_gelu_0.run(arg0_1, buf0)
+        del arg0_1
+        return (buf0, )
+```
+
 7. Check SDSC (sdsc.json)
 
 Find the sdsc_fused_gelu_0 directory under /tmp/torchinductor_*/, where sdsc.json is generated. This serves as the connection point to the DeepTools DDL via the name `gelu`.
