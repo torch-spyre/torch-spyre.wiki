@@ -63,6 +63,30 @@ def lower_mean(x, axis=None, keepdim=False, *, dtype=None):
     return result
 ```
 
+You can check the lowering result in ir_pre_fusion.txt in the torch_compile_debug directory.
+
+Run
+```
+TORCH_COMPILE_DEBUG=1 python gelu.py
+```
+
+Check ir_pre_fusion.txt.
+```
+class op0_loop_body:
+    var_ranges = {p0: 64, p1: 32}
+    index0 = p0 + 64*p1
+    index1 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('arg0_1', get_index)
+        reduction = ops.reduction(torch.float16, torch.float16, 'mean', load)
+        get_index_1 = self.get_index('index1')
+        store_reduction = ops.store_reduction('buf0', get_index_1, reduction)
+        return None
+```
+
+
+By defining the lowering, mean works successfully and the results are shown:
 ```
 CPU result
 tensor([0.5801, 0.4758, 0.5005, 0.4194, 0.5493, 0.4727, 0.4934, 0.5024, 0.5801,
@@ -86,18 +110,7 @@ Max delta Compiled Spyre vs. CPU: 0.001953125
 
 ```
 
+Let's walk through the subsequent stages of the LoopLevel IR.
+
 4. 
 
-```
-class op0_loop_body:
-    var_ranges = {p0: 64, p1: 32}
-    index0 = p0 + 64*p1
-    index1 = p0
-    def body(self, ops):
-        get_index = self.get_index('index0')
-        load = ops.load('arg0_1', get_index)
-        reduction = ops.reduction(torch.float16, torch.float16, 'mean', load)
-        get_index_1 = self.get_index('index1')
-        store_reduction = ops.store_reduction('buf0', get_index_1, reduction)
-        return None
-```
