@@ -43,7 +43,7 @@ Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-s
 
 4. Define a custom op and decomposition to suppress the default decomposition
 
-Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154) in customops.py.
+Define a custom gelu op in [customops.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py).
 ```
 @torch.library.custom_op("spyre::gelu", mutates_args=(), device_types="spyre")
 def gelu(
