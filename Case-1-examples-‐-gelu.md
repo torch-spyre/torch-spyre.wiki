@@ -68,7 +68,7 @@ def _(input: torch.Tensor, approximate: str = "none"):
 
 Next, define a custom decomposition in [decompositions.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py). There are two approaches to controlling how the FX graph is constructed:
 
-- Use @register_decomposition when a torch op should be decomposed into multiple ATen ops (see gt_decomp).
+- Use @register_decomposition when a torch op should be decomposed into multiple ATen ops (see [gt_decomp](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L139)).
 - Replace a torch op with a custom op when the torch op should be substituted with a custom op via monkey patching.
 
 In the case of gelu, we use the monkey patch approach to replace torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as a custom op.
