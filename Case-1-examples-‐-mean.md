@@ -1,8 +1,8 @@
-1. Find target op in existing DDLs
+### 1. Find target op in existing DDLs
 
 [Mean](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/summeanmaxexx2.ddl#L44) is in summeanmaxexx2.ddl.
 
-2. Check if target op is decomposed into sub ops. 
+### 2. Check if target op is decomposed into sub ops. 
     
 Mean is not decomposed. Write mean.py to check it:
 
@@ -44,7 +44,7 @@ class <lambda>(torch.nn.Module):
 ```
 
 
-3. Define a lowering
+### 3. Define a lowering
 
 ```
 @register_spyre_lowering(torch.ops.aten.mean.dim)
@@ -112,7 +112,7 @@ Max delta Compiled Spyre vs. CPU: 0.00146484375
 
 Let's walk through the subsequent stages of the LoopLevel IR.
 
-4. Check Spyre kernel spec
+### 4. Check Spyre kernel spec
 
 ```
 sdsc_fused_mean_0 = async_compile.sdsc('sdsc_fused_mean_0',
@@ -130,7 +130,7 @@ sdsc_fused_mean_0 = async_compile.sdsc('sdsc_fused_mean_0',
 )
 ```
 
-5. Check SDSC
+### 5. Check SDSC
 
 ```
 {
@@ -144,7 +144,7 @@ sdsc_fused_mean_0 = async_compile.sdsc('sdsc_fused_mean_0',
       :
 ```
 
-Overall compilation flow
+### Overall compilation flow
 
 <p align="center">
   <img
