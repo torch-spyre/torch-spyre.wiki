@@ -29,9 +29,9 @@ cpu_delta = torch.abs(compiled_result - cpu_result).max()
 print(f"Max delta Compiled Spyre vs. CPU: {cpu_delta}")
 ```
 
-Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
+Run mean.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
 ```
-TORCH_COMPILE_DEBUG=1 python gelu.py
+TORCH_COMPILE_DEBUG=1 python mean.py
 ```
 You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it shows that torch.mean is translated to torch.ops.aten.mean.dim.
 
