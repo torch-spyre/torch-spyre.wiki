@@ -80,7 +80,7 @@ def spyre_gelu(
 torch.nn.functional.gelu = spyre_gelu
 ```
 
-You can confirm gelu is not decomposed to see fx_graph_readable.py. 
+You can confirm gelu is not decomposed in fx_graph_readable.py. 
 
 Run
 ```
