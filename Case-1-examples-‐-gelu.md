@@ -155,3 +155,11 @@ class op0_loop_body:
         store = ops.store('buf0', get_index_1, gelu, None)
         return store
 ```
+
+You can find `ops.gelu(load)` in the loop body. This is the function defined in step 3.
+
+```
+    @staticmethod
+    def gelu(x):
+        return PointwiseOp("gelu", [x])
+```
