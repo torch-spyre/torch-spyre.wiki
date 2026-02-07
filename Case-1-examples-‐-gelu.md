@@ -274,7 +274,7 @@ class Runner:
 
 ### 7. Check SDSC (sdsc.json)
 
-Find the sdsc_fused_gelu_0 directory under /tmp/torchinductor_*/, where sdsc.json is generated. This serves as the connection point to the DeepTools DDL via the name `gelu`.
+Find the `sdsc_fused_gelu_0` directory under /tmp/torchinductor_*/, where sdsc.json is generated. This serves as the connection point to the DeepTools DDL via the name `gelu`.
 
 SDSC construction is handled by the [codegen component](https://github.com/torch-spyre/torch-spyre/tree/main/torch_spyre/_inductor/codegen).
 
