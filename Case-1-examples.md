@@ -1,6 +1,6 @@
-You can learn about the case 1 workflow through the examples of gelu, mean, and mul ops.
+You can learn about the Case 1 workflow through the examples of the gelu, mean, and mul ops.
 
-**Note that** currently gelu, mean, and mul are already supported in torch-spyre. If you want to follow the procedures in the below links as your practice, you should remove them from torch-spyre by applying patch:
+Note that gelu, mean, and mul are already supported in torch-spyre. If you want to follow the procedures in the links below as practice, you should remove these ops from torch-spyre by applying a patch.:
 [remove gelu, mean, and mul](https://github.com/torch-spyre/torch-spyre/wiki/diff/remove_gelu_mean_mul.diff)
 ```
 patch -p1 < remove.diff
