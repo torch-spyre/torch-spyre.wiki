@@ -107,7 +107,7 @@ class <lambda>(torch.nn.Module):
 
 5. Define a lowering
 
-[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op into Inductor IR. Following is the lowering definition for torch.ops.spyre.gelu.
+[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how each op is lowered into Inductor IR. The following shows the lowering definition for torch.ops.spyre.gelu.
 
 ```
 lowering.register_op_dtype_propagation_rules(
@@ -130,7 +130,7 @@ def lower_gelu(x, approximate="none"):
     return pw
 ```
 
-You can check the lowering result in ir_pre_fusion.txt in torch_compile_debug directory.
+You can check the lowering result in ir_pre_fusion.txt in the torch_compile_debug directory.
 
 Run
 ```
