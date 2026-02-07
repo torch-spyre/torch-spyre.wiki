@@ -96,7 +96,7 @@ Run
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
 
-Check fx_graph_readable.py in torch_compile_debug directory. You can find a custom op torch.ops.spyre.gelu is used as expected.
+You can confirm from fx_graph_readable.py that gelu remains as a single op in the FX graph and is replaced with a custom op.
 ```
 class <lambda>(torch.nn.Module):
     def forward(self, arg0_1: "f16[512, 1024]"):
