@@ -188,7 +188,7 @@ for p0 in range(512):
         index = 1024 * p0 + p1
         val = load(x, index)           # load an element from x with index 
         out = gelu(val)                # calc gelu
-        store(out_buf, index, out)     # store value to out_buf with index
+        store(out_buf, index, out)     # store result to out_buf with index
 ```
 
 `ops.gelu(load)` is the invocation of the function defined in step 3:
