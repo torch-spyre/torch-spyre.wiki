@@ -44,7 +44,7 @@ TORCH_COMPILE_DEBUG=1 python mul.py
 
 3. Check lowering result
 
-You can also find ir_pre_fusion.py in the generated torch_compile_debug directory.
+Without your lowering definition, you can find ir_pre_fusion.py in the generated torch_compile_debug directory. 
 
 ```
 class op0_loop_body:
@@ -59,4 +59,17 @@ class op0_loop_body:
         get_index_2 = self.get_index('index0')
         store = ops.store('buf0', get_index_2, mul, None)
         return store
+```
+
+This is because [upstream lowering definition](https://github.com/pytorch/pytorch/blob/main/torch/_inductor/lowering.py#L6609) does.
+
+```
+@register_lowering([aten.mul], broadcast=True)
+def mul(a, b):
+    both_bool = is_boolean_type(a) and is_boolean_type(b)
+    if both_bool:
+        return logical_and(a, b)
+    else:
+        fn = ops_wrapper(aten.mul.__name__)
+        return make_pointwise(fn)(a, b)
 ```
