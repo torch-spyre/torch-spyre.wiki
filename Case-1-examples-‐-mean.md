@@ -112,5 +112,34 @@ Max delta Compiled Spyre vs. CPU: 0.00146484375
 
 Let's walk through the subsequent stages of the LoopLevel IR.
 
-4. 
+4. Check Spyre kernel spec
 
+```
+sdsc_fused_mean_0 = async_compile.sdsc('sdsc_fused_mean_0',
+    KernelSpec(
+        op='mean',
+        is_reduction=True,
+        dimensions=[128, 64],
+        scales=[[1, 1], [-1, 1]],
+        op_info={'constants': {'scaling_factor': 0.00781250000000000}, 'core_division': [[1, 1, 1], [1, 1]]},
+        args=[
+            TensorArg(is_input=True, arg_index=0, dtype=torch.float16, host_size=[128, 64], allocation={}, device_layout=SpyreTensorLayout(device_size=[1, 128, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+            TensorArg(is_input=False, arg_index=1, dtype=torch.float16, host_size=[64], allocation={'lx': 0}, device_layout=SpyreTensorLayout(device_size=[1, 64], dim_map =[0, 0], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+        ]
+    )
+)
+```
+
+5. Check SDSC
+
+```
+{
+  "meannonstick": {
+    "sdscFoldProps_": [
+      {
+        "factor_": 1,
+        "label_": "time"
+      }
+    ],
+      :
+```
