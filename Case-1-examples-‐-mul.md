@@ -76,7 +76,7 @@ def mul(a, b):
 
 4. Define op
 
-Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89) class.
+Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89) class, since we want to map `ops.mul(load, load_1)` in LoopLevel IR to Spyre kernel spec.
 
 ```
     @staticmethod
