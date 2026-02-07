@@ -2,11 +2,14 @@ First of all, DeepTools does not have a softmax DDL. Also, it is not so easy to 
 However, softmax is decomposed to sub ops by the upstream decomposition and all of them are already supported in DeepTools. 
 You don't need any more action for softmax, which is already supported.
 
+
 You can run [softmax.py](https://github.com/torch-spyre/torch-spyre/blob/main/examples/softmax.py) with
 
 ```
 TORCH_COMPILE_DEBUG=1 python softmax.py
 ```
+
+### 2. Check if target op is decomposed into sub ops
 
 Check fx_graph_readable.py
 
