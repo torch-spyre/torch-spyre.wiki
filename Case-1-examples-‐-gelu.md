@@ -98,7 +98,7 @@ class <lambda>(torch.nn.Module):
 
 5. Define a lowering
 
-[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR. Following is an example of lowering for torch.ops.spyre.gelu.
+[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op into Inductor IR. Following is an example of lowering of torch.ops.spyre.gelu.
 
 ```
 lowering.register_op_dtype_propagation_rules(
