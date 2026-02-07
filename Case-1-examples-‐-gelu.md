@@ -163,3 +163,8 @@ You can find `ops.gelu(load)` in the loop body. This is the function defined in 
     def gelu(x):
         return PointwiseOp("gelu", [x])
 ```
+
+The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kernel summary.
+
+6. Check Spyre kernel summary
+
