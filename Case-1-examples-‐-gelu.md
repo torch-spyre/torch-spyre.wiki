@@ -133,13 +133,13 @@ def lower_gelu(x, approximate="none"):
 This is the lowering rule for a spyre gelu op. It builds a pointwise kernel that evaluates gelu element‑wise over the input tensor.
 
 - ranges=x.get_size() defines the iteration domain
-- Index in inner_fn is the multi‑dimensional coordinate within the iteration domain defined by the "ranges". Ranges specifies the shape of the pointwise computation, and index is the current position inside that shape. For example, this is equivalent to a nested loop like:
+- Index in inner_fn is the multi‑dimensional coordinate within the iteration domain defined by the "ranges". Ranges specifies the shape of the pointwise computation, while index represents the current position inside that shape. For example, range and index represen a nested loop like:
 
 ```
-for i0 in ranges(d0):
-    for i1 in ranges(d1):
+for i0 in range(d0):
+    for i1 in range(d1):
         ...
-            for in in ranges(dn):
+            for in in range(dn):
                 value = inner_fn((i0, i1, ..., in))
 
 ```
