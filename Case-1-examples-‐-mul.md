@@ -1,8 +1,8 @@
-1. Find target op in existing DDLs
+### 1. Find target op in existing DDLs
 
     * [Mul](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/broadcast_ops.ddl#L19) is in broadcast_ops.ddl.
 
-2. Check if target op is decomposed into sub ops. 
+### 2. Check if target op is decomposed into sub ops. 
 
     * Mul is not decomposed.　Let's check it using mul.py:
 ```
@@ -42,7 +42,7 @@ TORCH_COMPILE_DEBUG=1 python mul.py
         return (mul,)
 ```
 
-3. Check lowering result
+### 3. Check lowering result
 
 Even without your lowering definition, you can find ir_pre_fusion.py in the generated torch_compile_debug directory. 
 
@@ -74,7 +74,7 @@ def mul(a, b):
         return make_pointwise(fn)(a, b)
 ```
 
-4. Define op
+### 4. Define op
 
 Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89) class, since we want to map `ops.mul(load, load_1)` in LoopLevel IR to Spyre kernel spec.
 
@@ -107,7 +107,7 @@ tensor([[0.0591, 0.1816, 0.6377,  ..., 0.3267, 0.3208, 0.0886],
 Max delta Compiled Spyre vs. CPU: 0.00146484375
 ```
 
-5. Check Spyre kernel spec
+### 5. Check Spyre kernel spec
 
 Find output_code.py in the torch_compile_debug directory.
 ```
@@ -127,9 +127,9 @@ sdsc_fused_mul_0 = async_compile.sdsc('sdsc_fused_mul_0',
 )
 ```
 
-6. Check SDSC
+### 6. Check SDSC
 
-Find the sdsc_fused_mul_0 directory under /tmp/torchinductor_*/.
+Find the `sdsc_fused_mul_0` directory under /tmp/torchinductor_*/.
 
 ```
 {
@@ -144,7 +144,7 @@ Find the sdsc_fused_mul_0 directory under /tmp/torchinductor_*/.
 ```
 
 
-Overall compilation flow
+### Overall compilation flow
 
 <p align="center">
   <img
