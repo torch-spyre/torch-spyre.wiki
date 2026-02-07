@@ -43,7 +43,9 @@ class <lambda>(torch.nn.Module):
         return (mean,)
 ```
 
-Also, you can get result:
+
+You can also obtain the results as shown below. Let’s take a look at what happened.
+
 ```
 CPU result
 tensor([0.5801, 0.4758, 0.5005, 0.4194, 0.5493, 0.4727, 0.4934, 0.5024, 0.5801,
