@@ -218,9 +218,10 @@ Overall compilation flow
 
 <p align="center">
   <img
-    width="200"
+    width="180"
     alt="Overall Flow of SDSC Generation"
-    src="https://github.com/user-attachments/assets/ec8658b2-236b-49b0-b770-e3633380e6b5"
+    src="https://github.com/user-attachments/assets/41e50a4a-898a-44a9-b533-300965b36add"
   />
 </p>
+
 
