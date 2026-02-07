@@ -153,7 +153,7 @@ Run
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
 
-Check ir_pre_fusion.txt.
+Check LoopLevel IR generated in ir_pre_fusion.txt.
 ```
 op0: SchedulerNode(ComputedBuffer)
 op0.writes = [MemoryDep('buf0', 1024*c0 + c1, {c0: 512, c1: 1024})]
@@ -191,7 +191,7 @@ for p0 in range(512):
         store(out_buf, index, out)     # store result to out_buf with index
 ```
 
-`ops.gelu(load)` is the invocation of the function defined in step 3:
+`ops.gelu(load)` in LoopLevel IR is the invocation of the function defined in step 3:
 
 ```
     @staticmethod
