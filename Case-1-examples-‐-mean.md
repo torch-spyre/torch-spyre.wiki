@@ -143,3 +143,13 @@ sdsc_fused_mean_0 = async_compile.sdsc('sdsc_fused_mean_0',
     ],
       :
 ```
+
+Overall compilation flow
+
+<p align="center">
+  <img
+    width="180"
+    alt="Overall Flow of SDSC Generation"
+    src="https://github.com/user-attachments/assets/c3655a18-3600-4449-a364-2b354c7a2506"
+  />
+</p>
