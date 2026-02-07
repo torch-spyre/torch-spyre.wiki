@@ -2,7 +2,7 @@
 
 You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl. 
 
-2. Check if target op is decomposed into sub ops. 
+### 2. Check if target op is decomposed into sub ops
 
 By default, gelu is decomposed into sub-ops, but this is not what we want. We want to associate the gelu op with the corresponding gelu DDL.
 
@@ -39,7 +39,7 @@ class <lambda>(torch.nn.Module):
         return (mul_2,)
 ```
 
-3. Define op
+### 3. Define op
 
 Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89) class.
 
@@ -49,7 +49,7 @@ Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-s
         return PointwiseOp("gelu", [x])
 ```
 
-4. Define a custom op and decomposition to suppress the default decomposition
+### 4. Define a custom op and decomposition to suppress the default decomposition
 
 Define a custom gelu op in [customops.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py).
 ```
@@ -105,7 +105,7 @@ class <lambda>(torch.nn.Module):
         return (gelu,)
 ```
 
-5. Define a lowering
+### 5. Define a lowering
 
 [Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how each op is lowered into Inductor IR (LoopLevel IR). The following shows the lowering definition for torch.ops.spyre.gelu.
 
@@ -226,7 +226,7 @@ Max delta Compiled Spyre vs. CPU: 0.00146484375
 
 Let's walk through the subsequent stages of the LoopLevel IR.
 
-6. Check Spyre kernel spec
+### 6. Check Spyre kernel spec
 
 
 Find output_code.py in the torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR, performed by [spyre_kernel.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py). In this file, you can see the op specified as `gelu`, along with its dimensions, arguments, and other details. The SDSC is given as `sdsc_fused_gelu_0`.
@@ -272,7 +272,7 @@ class Runner:
         return (buf0, )
 ```
 
-7. Check SDSC (sdsc.json)
+### 7. Check SDSC (sdsc.json)
 
 Find the sdsc_fused_gelu_0 directory under /tmp/torchinductor_*/, where sdsc.json is generated. This serves as the connection point to the DeepTools DDL via the name `gelu`.
 
@@ -292,7 +292,7 @@ SDSC construction is handled by the [codegen component](https://github.com/torch
 ```
 
 
-Overall compilation flow
+### Overall compilation flow
 
 <p align="center">
   <img
