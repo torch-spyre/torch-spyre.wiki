@@ -168,7 +168,7 @@ The `gelu` in PointwiseOp("gelu", [x]) is used to the next lowering toward kerne
 
 6. Check Spyre kernel spec
 
-You can find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc.
+Find output_code.py in torch_compile_debug directory. KernelSpec is the result of lowering from LoopLevel IR. You can see op specified as `gelu`, dimensions, args, etc.
 
 ```
 sdsc_fused_gelu_0 = async_compile.sdsc('sdsc_fused_gelu_0',
