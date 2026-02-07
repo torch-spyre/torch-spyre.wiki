@@ -106,3 +106,39 @@ tensor([[0.0591, 0.1816, 0.6377,  ..., 0.3267, 0.3208, 0.0886],
        dtype=torch.float16)
 Max delta Compiled Spyre vs. CPU: 0.00146484375
 ```
+
+5. Check Spyre kernel spec
+
+Find output_code.py in the torch_compile_debug directory.
+```
+sdsc_fused_mul_0 = async_compile.sdsc('sdsc_fused_mul_0',
+    KernelSpec(
+        op='mul',
+        is_reduction=False,
+        dimensions=[128, 64],
+        scales=[[1, 1], [1, 1], [1, 1]],
+        op_info={'core_division': [[1, 1, 1], [1, 1, 1], [1, 1, 1]]},
+        args=[
+            TensorArg(is_input=True, arg_index=0, dtype=torch.float16, host_size=[128, 64], allocation={}, device_layout=SpyreTensorLayout(device_size=[1, 128, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+            TensorArg(is_input=True, arg_index=1, dtype=torch.float16, host_size=[128, 64], allocation={}, device_layout=SpyreTensorLayout(device_size=[1, 128, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+            TensorArg(is_input=False, arg_index=2, dtype=torch.float16, host_size=[128, 64], allocation={'lx': 0}, device_layout=SpyreTensorLayout(device_size=[1, 128, 64], dim_map =[1, 0, 1], format=StickFormat.Dense, device_dtype=DataFormats.SEN169_FP16)),
+        ]
+    )
+)
+```
+
+6. Check SDSC
+
+Find the sdsc_fused_mul_0 directory under /tmp/torchinductor_*/.
+
+```
+{
+  "mul": {
+    "sdscFoldProps_": [
+      {
+        "factor_": 1,
+        "label_": "time"
+      }
+    ],
+
+```
