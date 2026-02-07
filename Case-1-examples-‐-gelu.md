@@ -213,17 +213,3 @@ SDSC construction is done by [codegen part](https://github.com/torch-spyre/torch
       :
 ```
 
-Overall compilation flow to sdsc
-
-
-
-<p align="center">
-  <img
-    width="200"
-    alt="Overall Flow of SDSC Generation"
-    src="https://github.com/user-attachments/assets/ec8658b2-236b-49b0-b770-e3633380e6b5"
-  />
-</p>
-
-
-<img width="158"  alt="image" src="https://github.com/user-attachments/assets/ec8658b2-236b-49b0-b770-e3633380e6b5" />
