@@ -73,3 +73,13 @@ def mul(a, b):
         fn = ops_wrapper(aten.mul.__name__)
         return make_pointwise(fn)(a, b)
 ```
+
+4. Define op
+
+Define op as a function in [SpyreOpFuncs](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L89) class.
+
+```
+    @staticmethod
+    def mul(a, b):
+        return PointwiseOp("mul", [a, b])
+```
