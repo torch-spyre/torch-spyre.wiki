@@ -58,7 +58,10 @@ def _(input: torch.Tensor, approximate: str = "none"):
     return input.new_empty(input.size())
 ```
 
-Then, define custom decomposition in [decompositions.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py) as the monkey patch way to overwrite torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as custom op. Defining decomposition decides how fx graph is constructed. Following definition aims to output a spyre.gelu op in fx graph for torch.nn.functional.gelu on spyre.
+Then, define custom decomposition in [decompositions.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py). There are two approaches:
+- Register decomposition
+- Replace torch op with custom op
+ as the monkey patch way to overwrite torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as custom op. Defining decomposition decides how fx graph is constructed. Following definition aims to output a spyre.gelu op in fx graph for torch.nn.functional.gelu on spyre.
 ```
 orig_gelu = torch.nn.functional.gelu
 
