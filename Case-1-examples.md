@@ -10,6 +10,7 @@ You can learn about the case 1 workflow through the examples of gelu, mean, and 
     * Mul is not decomposed anymore. In such a case, we can just go step 3 and done! You don't need any other steps.
 
 **Note that** currently gelu, mean, and mul are already supported in torch-spyre, so if you want to reproduce the procedures in the below links as your practice, you need to disable them in torch-spyre.
+[Patch to remove gelu, mean, and mul](https://github.com/torch-spyre/torch-spyre/wiki/diff/remove_gelu_mean_mul.diff)
 
 * [Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-gelu)
 * [Mean](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mean)
