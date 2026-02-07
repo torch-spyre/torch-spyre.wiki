@@ -4,7 +4,7 @@ You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/
 
 2. Check if target op is decomposed into sub ops. 
 
-Gelu is decomposed to sub ops by default, but this is not what we want. We want to associate gelu op with gelu DDL.
+By default, gelu is decomposed into sub-ops, but this is not what we want. We want to associate the gelu op with the corresponding gelu DDL.
 
 To check decomposition of gelu, write gelu.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
