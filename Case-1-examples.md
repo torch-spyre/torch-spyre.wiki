@@ -11,9 +11,9 @@ You can learn about the case 1 workflow through the examples of gelu, mean, and 
 
 **Note that** currently [gelu](https://github.com/torch-spyre/torch-spyre/pull/185), [mean](https://github.com/torch-spyre/torch-spyre/pull/109), and mul are already supported in torch-spyre, so if you want to reproduce the procedures below as your practice, you need to disable them in torch-spyre.
 
-[Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-gelu)
-[Mean](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mean)
-[Mul](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mul)
+* [Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-gelu)
+* [Mean](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mean)
+* [Mul](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mul)
 
 To check gelu case, write gelu.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
