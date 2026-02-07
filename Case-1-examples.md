@@ -1,5 +1,11 @@
 You can learn about the case 1 workflow through the examples of gelu, mean, and mul ops.
 
+**Note that** currently gelu, mean, and mul are already supported in torch-spyre. If you want to follow the procedures in the below links as your practice, you should remove them from torch-spyre by applying patch:
+[remove gelu, mean, and mul](https://github.com/torch-spyre/torch-spyre/wiki/diff/remove_gelu_mean_mul.diff)
+```
+patch -p1 < remove.diff
+```
+
 1. Find target op in existing DDLs
     * For example, you can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl. 
     * Also, [mean](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/summeanmaxexx2.ddl#L44) is in summeanmaxexx2.ddl.
@@ -9,11 +15,7 @@ You can learn about the case 1 workflow through the examples of gelu, mean, and 
     * In contrast, mean is not decomposed. We can skip step 4.
     * Mul is not decomposed anymore. In such a case, we can just go step 3 and done! You don't need any other steps.
 
-**Note that** currently gelu, mean, and mul are already supported in torch-spyre. If you want to follow the procedures in the below links as your practice, you should remove them from torch-spyre by applying patch:
-[remove gelu, mean, and mul](https://github.com/torch-spyre/torch-spyre/wiki/diff/remove_gelu_mean_mul.diff)
-```
-patch -p1 < remove.diff
-```
+
 
 * [Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-gelu)
 * [Mean](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mean)
