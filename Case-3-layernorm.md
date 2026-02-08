@@ -53,6 +53,35 @@ You can find `fx_graph_readable.py` in the generated `torch_compile_debug` direc
 
 ### 3. Define a custom op and decomposition to suppress the default decomposition
 
+First define layer_norm custom op:
+```
+@torch.library.custom_op("spyre::layer_norm", mutates_args=())
+def layer_norm(
+    x: torch.Tensor,
+    normalized_shape: list[int],
+    weight: Optional[torch.Tensor] = None,
+    bias: Optional[torch.Tensor] = None,
+    eps: float = 1e-5,
+) -> torch.Tensor:
+    if len(normalized_shape) != 1:
+        raise Unsupported(
+            f"spyre.layernorm: unsupported reduction shape {normalized_shape}"
+        )
+    return torch.native_layer_norm(x, normalized_shape, weight, bias, eps)[0].clone()
+
+
+@layer_norm.register_fake
+def _(
+    x: torch.Tensor,
+    normalized_shape: list[int],
+    weight: Optional[torch.Tensor] = None,
+    bias: Optional[torch.Tensor] = None,
+    eps: float = 1e-5,
+):
+    return x.new_empty(x.size())
+```
+
+For layernormnorm
 ```
 @torch.library.custom_op("spyre::layernormnorm", mutates_args=(), device_types="spyre")
 def layernormnorm(  # type: ignore[empty-body]
@@ -76,6 +105,7 @@ def _(
     return x.new_empty(x.size())
 ```
 
+For exx2:
 ```
 @torch.library.custom_op("spyre::exx2", mutates_args=(), device_types="spyre")
 def exx2(x: torch.Tensor, exx2Scale: float, useZeroMean: bool) -> torch.Tensor:  # type: ignore[empty-body]
@@ -86,6 +116,8 @@ def exx2(x: torch.Tensor, exx2Scale: float, useZeroMean: bool) -> torch.Tensor: 
 def _(x: torch.Tensor, exx2Scale: float, useZeroMean: bool):
     return x.new_empty(x.size()[:-1])
 ```
+
+For layernormscale:
 ```
 @torch.library.custom_op("spyre::layernormscale", mutates_args=(), device_types="spyre")
 def layernormscale(x: torch.Tensor, eps: float) -> torch.Tensor:  # type: ignore[empty-body]
@@ -95,6 +127,5 @@ def layernormscale(x: torch.Tensor, eps: float) -> torch.Tensor:  # type: ignore
 @layernormscale.register_fake
 def _(x: torch.Tensor, eps: float) -> torch.Tensor:
     return x.new_empty(x.size())
-
-
 ```
+
