@@ -144,3 +144,85 @@ def layernorm_decomp(
     return torch.ops.spyre.layernormnorm(input, mean, norm_mean, weight, bias)
 
 ```
+
+### 4. Define a lowering
+
+For layernormnorm:
+```
+@register_spyre_lowering(torch.ops.spyre.layernormnorm)
+def lower_layernormnorm(x, mean, norm_mean, weight, bias):
+    fn = lowering.ops_wrapper(torch.ops.spyre.layernormnorm.__name__)
+
+    def inner_fn(index):
+        loaded_inputs = [
+            x.make_loader()(index),
+            mean.make_loader()(index),
+            norm_mean.make_loader()(index),
+        ]
+        if weight is not None:
+            loaded_inputs.append(weight.make_loader()(index[-1:]))
+        if bias is not None:
+            loaded_inputs.append(bias.make_loader()(index[-1:]))
+        return fn(*loaded_inputs)
+
+    pw = Pointwise.create(
+        device=x.get_device(),
+        dtype=x.get_dtype(),
+        inner_fn=inner_fn,
+        ranges=x.get_size(),
+        origin_node=x.get_origin_node(),
+        traceback=x.get_traceback(),
+    )
+    pw.realize()
+    return pw
+
+```
+
+For exx2:
+```
+@register_spyre_lowering(torch.ops.spyre.exx2)
+def lower_exx2(x, exx2Scale, useZeroMean):
+    kwargs = lowering._make_reduction_inner(
+        x, axis=[-1], keepdims=True, dtype=x.dtype, override_return_dtype=None
+    )
+    op_info = {
+        "constants": {
+            "exx2scale": exx2Scale,
+            "useZeroMean": useZeroMean,
+        }
+    }
+    result = SpyreReduction.create(
+        reduction_type="exx2",
+        input_node=x,
+        device=x.get_device(),
+        dst_dtype=x.get_dtype(),
+        src_dtype=x.get_dtype(),
+        inner_fn=kwargs["inner_fn"],
+        ranges=x.get_size()[:-1] + [get_elem_in_stick(x.get_dtype())],
+        reduction_ranges=kwargs["reduction_ranges"],
+        op_info=op_info,
+    )
+    result.realize()
+    return result
+```
+
+For layernorm_scale:
+```
+@register_spyre_lowering(torch.ops.spyre.layernormscale)
+def lower_layernormscale(x, eps):
+    fn = lowering.ops_wrapper(torch.ops.spyre.layernormscale.__name__)
+
+    def inner_fn(index):
+        return fn(x.make_loader()(index), eps)
+
+    pw = Pointwise.create(
+        device=x.get_device(),
+        dtype=x.get_dtype(),
+        inner_fn=inner_fn,
+        ranges=x.get_size(),
+        origin_node=x.get_origin_node(),
+        traceback=x.get_traceback(),
+    )
+    pw.realize()
+    return pw
+```
