@@ -237,6 +237,22 @@ The `op_info` is used to pass the constant parameters to DDL via the "constants"
 
 ### 7. Write the SDSC template for cat
 
-```
+Based on the SDSCs obtained in DeepTools stack in Section 1, we can create a template code in [data_ops.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/codegen/data_ops.py).
 
+```
+def generate_overwrite(pointers, *, op, dimensions, inputs, outputs, **kwargs):
+         :
+    return {
+        "overwrite": {
+            "numCoresUsed_": 1,
+            "dscs_": [],
+            "coreIdToDscSchedule": {"0": [[0, -1, 0, 0]]},
+            "datadscs_": [
+                {
+                    "overwrite": {
+                        "coreIdsUsed_": [0],
+                        "dimPool_": ["mb", "out"],
+                        "primaryDs_": [{"name_": "pds0", "dimNames": ["mb", "out"]}],
+                        "labeledDs_": [
+                          :
 ```
