@@ -1,4 +1,4 @@
-** Enabling torch.cat in torch-spyre is currently under PR review, so this section is intended as a reference only.
+**Enabling torch.cat in torch-spyre is currently under PR review, so this section is intended as a reference only.**
 
 1.Check SDSC generated in DeepTools
 
