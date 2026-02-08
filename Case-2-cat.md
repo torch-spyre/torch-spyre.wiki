@@ -31,4 +31,90 @@ Run it on DeepTools:
 DUMP_DIR=dump_deeptools DEEPRT_EXPORT_DIR=${DUMP_DIR} SDSC_REF_DIR=${DUMP_DIR} DTCOMPILER_EXPORT_DIR=${DUMP_DIR} DEEPRT_EXPORT="dsc" COMPILATION_MODE=offline DT_OPT=autopilot=0 DEE_DUMP_GRAPHS=cat DTCOMPILER_KEEP_EXPORT=1 TORCH_SENDNN_TRAIN=0 TORCH_COMPILE_DEBUG=1 FLEX_DEVICE=VFIO FLEX_COMPUTE=SENTIENT python3 examples/cat1.py 2>&1 | tee out
 ```
 
-Find sdsc.json under the dump_deeptools directory. One can be found in the cat-Ds0 directory for input tensor 1, and the other in the cat-Ds1 directory for input tensor y.
+Find sdsc.json under the dump_deeptools directory. One can be found in the cat-Ds0 directory for input tensor 1, and the other in the cat-Ds1 directory for input tensor y. Let's take a look at cat-Ds0/sdsc.json.
+
+Following shows the core part in the SDSC. The "datadscs_" field indicates that this SDSC is for a data op.
+```
+   "datadscs_" : [ 
+        :
+       "labeledDs_": [
+                  :
+              "wordLength" : 2,
+              "dataformat" : "SEN169_FP16",
+              "isExternal_" : 1,
+              "segment_" : "input",
+              "layoutDimOrder_" : ["out", "mb"],
+              "stickDimOrder_" : ["out"],
+              "dimToLayoutSize_" : {"mb" : 96, "out" : 64},
+              "dimToStickSize_" : {"out" : 64},
+              "validGap_" : {"mb" : [ [96,0] ], "out" : [ [64,0] ]},
+              "totElements" : 6144,
+              "PieceInfo": [
+                {
+                  "key_" : "core0-p0",
+                  "dimToStartCordinate" : {"mb" : 0, "out" : 0},
+                  "dimToSize_" : {"mb" : 96, "out" : 64},
+                  "validGap_" : {"mb" : [ [96,0] ], "out" : [ [64,0] ]},
+                  "PlacementInfo" : [
+                    { "type":"hbm", "memId": [-1], "startAddr":  {
+                            :
+                      } },
+                    { "type":"lx", "memId": [0], "startAddr":  {
+                            :
+                      } }
+                  ]
+                }
+              ],
+               :
+            },
+            {
+              "ldsName_" : "cat-Ds0_out",
+              "pdsName_" : "pds0",
+              "wordLength" : 2,
+              "dataformat" : "SEN169_FP16",
+              "isExternal_" : 0,
+              "segment_" : "output",
+              "layoutDimOrder_" : ["out", "mb"],
+              "stickDimOrder_" : ["out"],
+              "dimToLayoutSize_" : {"mb" : 224, "out" : 64},
+              "dimToStickSize_" : {"out" : 64},
+              "validGap_" : {"mb" : [ [96,128] ], "out" : [ [64,0] ]},
+              "totElements" : 14336,
+              "PieceInfo": [
+                {
+                  "key_" : "core0-p0",
+                  "dimToStartCordinate" : {"mb" : 0, "out" : 0},
+                  "dimToSize_" : {"mb" : 96, "out" : 64},
+                  "validGap_" : {"mb" : [ [96,0] ], "out" : [ [64,0] ]},
+                  "PlacementInfo" : [
+                    { "type":"hbm", "memId": [-1], "startAddr":  {
+                         :
+                      } },
+                    { "type":"lx", "memId": [0], "startAddr":  {
+                         :
+                      } }
+                  ]
+                }
+              ],
+              :
+            }
+          ],
+          "op" : {
+            "name" : "STCDPOpHBM",
+            "gtrIdsUsed" : [],
+            "coreIDtoANInfo" : {
+              "0" : {
+                "isAnalyticalMode" : 1,
+                "loopCount" : {"mb" : 1, "out" : 1},
+                "loopCountL3SU" : {"mb" : 1, "out" : 1},
+                "addr_info_" : {
+                  "l3lu" : {"type_" : "stride", "offset_" : {"mb" : 96, "out" : 1}},
+                  "l3su" : {"type_" : "stride", "offset_" : {"mb" : 96, "out" : 1}}
+                },
+                "inpPieceOrder" : ["core0-p0"],
+                "outPieceOrder" : ["core0-p0"]
+              }
+            },
+          :
+
+```
