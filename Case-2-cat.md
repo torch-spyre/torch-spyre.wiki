@@ -219,16 +219,16 @@ def lower_overwrite(input, output, dim, offset):
     return output
 ```
 
-6. Define op in SpyreOpFuncs class
+### 6. Define op in SpyreOpFuncs class
 
 ```
-+    @staticmethod
-+    def overwrite(input, dim, offset):
-+        op_info = {
-+            "constants": {
-+                "dim": dim,
-+                "offset": offset,
-+            }
-+        }
-+        return PointwiseOp("overwrite", [input], op_info)
+    @staticmethod
+    def overwrite(input, dim, offset):
+        op_info = {
+            "constants": {
+                "dim": dim,
+                "offset": offset,
+            }
+        }
+        return PointwiseOp("overwrite", [input], op_info)
 ```
