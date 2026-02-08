@@ -129,3 +129,18 @@ def _(x: torch.Tensor, eps: float) -> torch.Tensor:
     return x.new_empty(x.size())
 ```
 
+Definition of decomposition is as follows, describing how the custom op `layer_norm` is decomposed.
+```
+@register_decomposition([torch.ops.spyre.layer_norm])
+def layernorm_decomp(
+    input: torch.Tensor,
+    normalized_shape: list[int],
+    weight: Optional[torch.Tensor] = None,
+    bias: Optional[torch.Tensor] = None,
+    eps: float = 1e-5,
+) -> torch.Tensor:
+    mean = torch.ops.spyre.exx2(input, 1.0 / normalized_shape[0], False)
+    norm_mean = torch.ops.spyre.layernormscale(mean, eps)
+    return torch.ops.spyre.layernormnorm(input, mean, norm_mean, weight, bias)
+
+```
