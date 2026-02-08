@@ -256,3 +256,19 @@ def generate_overwrite(pointers, *, op, dimensions, inputs, outputs, **kwargs):
                         "labeledDs_": [
                           :
 ```
+
+8. Run cat.py
+
+Finally, you can obtain the results.
+```
+CPU result
+tensor([[8.4473e-02, 8.0908e-01, 8.1934e-01, 4.3408e-01, 1.7529e-01, 3.0371e-01,
+         8.0127e-01, 9.9805e-01, 1.7578e-02, 6.7383e-02, 6.6553e-01, 7.4121e-01,
+           :
+Spyre Compiled result
+tensor([[8.4473e-02, 8.0859e-01, 8.1934e-01, 4.3408e-01, 1.7529e-01, 3.0371e-01,
+         8.0078e-01, 9.9805e-01, 1.7578e-02, 6.7383e-02, 6.6504e-01, 7.4121e-01,
+           :
+Max delta Compiled Spyre vs. CPU: 0.00048828125
+
+```
