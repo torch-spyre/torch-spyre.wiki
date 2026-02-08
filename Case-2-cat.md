@@ -33,7 +33,7 @@ DUMP_DIR=dump_deeptools DEEPRT_EXPORT_DIR=${DUMP_DIR} SDSC_REF_DIR=${DUMP_DIR} D
 
 Find sdsc.json under the dump_deeptools directory. One can be found in the cat-Ds0 directory for input tensor 1, and the other in the cat-Ds1 directory for input tensor y. Let's take a look at cat-Ds0/sdsc.json.
 
-Following shows the core part in the SDSC. The "datadscs_" field indicates that this SDSC is for a data op. The "labeledDs_" consists of three blocks: an input piece, an output piece, and an op (STCDPopHBM).
+Following shows the core part in the SDSC. The "datadscs_" field indicates that this SDSC is for a data op. The "labeledDs_" consists of three blocks: an input piece, an output piece, and an op (STCDPopHBM). STCDPopHBM is the internal op defined in DeepTools.
 ```
    "datadscs_" : [ 
         :
