@@ -20,9 +20,8 @@
 
 ## Case 4: Target op handles data operation
 * DeepTools does not have a DDL for data operation but it still generates SDSC via dcg
-* First try to run DeepTools and find the generated SDSCs
-* Next step is to try to …
-
+    * First try to run DeepTools and find the generated SDSCs
+        * [Example - clone]()
 
 ## Case 5: CPU fallback
 If compiling the target operation is too complex or not feasible, you can implement a CPU fallback. This ensures the operation runs correctly by falling back to CPU execution when necessary.
