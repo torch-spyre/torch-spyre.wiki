@@ -118,4 +118,11 @@ Following shows the core part in the SDSC. The "datadscs_" field indicates that 
             },
           :
 ```
+<p align="center">
+  <img
+    width="180"
+    alt="cat"
+    src="https://github.com/user-attachments/assets/70de9d92-f346-4939-91c6-938ee2f186ff"
+  />
+</p>
 
