@@ -186,3 +186,35 @@ def decompose_cat(
     else:
         return orig_decomp
 ```
+
+### 5. Define a lowering
+
+
+
+```
+@lowering.register_lowering(torch.ops.spyre.overwrite)
+def lower_overwrite(input, output, dim, offset):
+    fn = lowering.ops_wrapper(torch.ops.spyre.overwrite.__name__)
+
+    def inner_fn(index):
+        return fn(input.make_loader()(index), dim, offset)
+
+    inp = Pointwise(
+        device=input.get_device(),
+        dtype=input.get_dtype(),
+        inner_fn=inner_fn,
+        ranges=input.get_size(),
+    )
+
+    output.realize()
+
+    buffer = ComputedBuffer(
+        name=None,
+        layout=MutationLayoutSHOULDREMOVE(output),
+        data=inp,
+    )
+    buffer.name = V.graph.register_buffer(buffer)
+    V.graph.register_operation(buffer)
+
+    return output
+```
