@@ -25,6 +25,22 @@ class <lambda>(torch.nn.Module):
         return (div,)
 ```
 
+You'll get results.
+```
+       :
+Spyre Compiled result
+tensor([[0.0012, 0.0025, 0.0026,  ..., 0.0019, 0.0012, 0.0028],
+        [0.0017, 0.0025, 0.0014,  ..., 0.0013, 0.0011, 0.0017],
+        [0.0016, 0.0016, 0.0029,  ..., 0.0020, 0.0017, 0.0014],
+        ...,
+        [0.0030, 0.0023, 0.0013,  ..., 0.0018, 0.0021, 0.0012],
+        [0.0026, 0.0020, 0.0013,  ..., 0.0013, 0.0024, 0.0023],
+        [0.0014, 0.0022, 0.0021,  ..., 0.0012, 0.0024, 0.0015]],
+       dtype=torch.float16)
+Max delta Compiled Spyre vs. CPU: 2.47955322265625e-05
+```
+
+Please check LoopLevel IR, Spyre kernel spec, and SDSC by yourself.
 
 ### Overall compilation flow
 
