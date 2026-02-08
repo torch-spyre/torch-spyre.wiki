@@ -221,7 +221,7 @@ def lower_overwrite(input, output, dim, offset):
 
 ### 6. Define op in SpyreOpFuncs class
 
-The `op_info` is used to pass the constant parameters to DDL via the "constants" field. 
+The `op_info` is used to pass the constant parameters to DeepTools side via the "constants" field. 
 
 ```
     @staticmethod
