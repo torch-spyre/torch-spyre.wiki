@@ -1,4 +1,4 @@
-DeepTools does not have a softmax DDL. Also, it is not so easy to implement a new DDL unlike [equal](https://github.com/michihirohorie/torch-spyre/wiki/Case-2-examples).
+DeepTools does not have softmax DDL. Also, it is not so easy to implement a new DDL unlike [equal](https://github.com/michihirohorie/torch-spyre/wiki/Case-2-examples).
 However, softmax is decomposed to sub ops by the upstream decomposition and all of them are already supported in DeepTools. 
 You don't need any more action for softmax, which is already supported.
 
