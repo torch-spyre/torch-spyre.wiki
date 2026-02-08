@@ -234,3 +234,9 @@ The `op_info` is used to pass the constant parameters to DDL via the "constants"
         }
         return PointwiseOp("overwrite", [input], op_info)
 ```
+
+### 7. Write the SDSC template for cat
+
+```
+
+```
