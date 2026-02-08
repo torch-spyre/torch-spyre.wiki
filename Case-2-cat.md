@@ -171,9 +171,11 @@ def decompose_cat(
             expanded_size += t.size(dim)
         output_size = list(tensors[0].size())
         output_size[dim] = expanded_size
+        # Allocate output buffer
         output = tensors[0].new_empty(output_size)
         offset = 0
         for input in tensors:
+            # Invoke overwrite
             output = torch.ops.spyre.overwrite(
                 input=input, output=output, dim=dim, offset=offset
             )
