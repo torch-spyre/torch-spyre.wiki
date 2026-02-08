@@ -133,6 +133,7 @@ Ds0 manages copying tensor x into the output buffer, while Ds1 does the same for
 
 Based on the behavior described by the SDSC, we should define a decomposition in torch-spyre. Specifically, we need to do the following:
 
-1. Allocate an output buffer whose size is the sum of the sizes of the input tensors x and y.
+1. Allocate an output buffer whose size is the sum of the sizes of the input tensors x and y along dim=0 dimension.
 2. Copy tensor x into the output buffer starting at offset 0, and return the output.
 3. Copy tensor y into the output buffer starting at offset 96, and return the output.
+
