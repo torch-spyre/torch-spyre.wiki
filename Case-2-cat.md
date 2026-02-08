@@ -118,11 +118,14 @@ Following shows the core part in the SDSC. The "datadscs_" field indicates that 
             },
           :
 ```
+
+Ds0 manages copying tensor x into the output buffer, while Ds1 does the same for tensor y, starting at offset 96.
+
 <p align="center">
   <img
     width="180"
     alt="cat"
-    src="https://github.com/user-attachments/assets/70de9d92-f346-4939-91c6-938ee2f186ff"
+    src="https://github.com/user-attachments/assets/fcb6aa10-878f-4f6c-9be1-00c97faea799"
   />
 </p>
 
