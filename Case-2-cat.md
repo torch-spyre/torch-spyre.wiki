@@ -189,7 +189,7 @@ def decompose_cat(
 
 ### 5. Define a lowering
 
-Since `overwrite` only copies input data, we can use a `Pointwise` IR node with the input range and an `inner_fn` that loads the input using the `dim` and `offset` parameters.
+Since `overwrite` only copies input data, we can use a `Pointwise` IR node with the input range and an `inner_fn` that loads the input using the `dim` and `offset` parameters. Since the output is an in-place buffer shared across multiple `overwrite` ops, we need to wrap the `Pointwise` IR node with a computed buffer, whose layout is determined by `output`.
 
 ```
 @lowering.register_lowering(torch.ops.spyre.overwrite)
