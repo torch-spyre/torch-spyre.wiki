@@ -129,7 +129,7 @@ Ds0 manages copying tensor x into the output buffer, while Ds1 does the same for
   />
 </p>
 
-### 2. Define a decomposition
+### 2. Decide the design of cat in torch-spyre
 
 Based on the behavior described by the SDSC, we should define a decomposition in torch-spyre. Specifically, we need to do the following:
 
@@ -137,3 +137,21 @@ Based on the behavior described by the SDSC, we should define a decomposition in
 2. Copy tensor x into the output buffer starting at offset 0, and return the output.
 3. Copy tensor y into the output buffer starting at offset 96, and return the output.
 
+For Steps 2 and 3, we need a new op, which should be defined as a custom op. We call this new op `overwrite`.
+
+### 3. Define a custom op
+
+Define the `overwrite` custom op in [customops.py](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py):
+```
+# Copy input into output starting at offset along dimension dim and
+# return the updated output.
+@torch.library.custom_op("spyre::overwrite", mutates_args=(), device_types="spyre")
+def overwrite(
+    input: torch.Tensor, output: torch.Tensor, dim: int, offset: int
+) -> torch.Tensor:
+    pass
+
+@overwrite.register_fake
+def _(input: torch.Tensor, output: torch.Tensor, dim: int, offset: int) -> torch.Tensor:
+    return output
+```
