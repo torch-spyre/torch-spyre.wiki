@@ -158,7 +158,7 @@ def _(input: torch.Tensor, output: torch.Tensor, dim: int, offset: int) -> torch
 
 ### 4. Define a decomposition
 
-Based on the design decision (#2-decide-the-design-of-cat-in-torch-spyre), the definition is as shown below.
+Based on the design decision described in Section 2, the definition is as shown below.
 
 ```
 @register_decomposition([torch.ops.aten.cat.default])
