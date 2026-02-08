@@ -51,3 +51,50 @@ You can find `fx_graph_readable.py` in the generated `torch_compile_debug` direc
         return (add_1, primals_3, getitem_1, rsqrt)
 ```
 
+### 3. Define a custom op and decomposition to suppress the default decomposition
+
+```
+@torch.library.custom_op("spyre::layernormnorm", mutates_args=(), device_types="spyre")
+def layernormnorm(  # type: ignore[empty-body]
+    x: torch.Tensor,
+    mean: torch.Tensor,
+    norm_mean: torch.Tensor,
+    weight: Optional[torch.Tensor],
+    bias: Optional[torch.Tensor],
+) -> torch.Tensor:
+    pass
+
+
+@layernormnorm.register_fake
+def _(
+    x: torch.Tensor,
+    mean: torch.Tensor,
+    norm_mean: torch.Tensor,
+    weight: Optional[torch.Tensor],
+    bias: Optional[torch.Tensor],
+) -> torch.Tensor:
+    return x.new_empty(x.size())
+```
+
+```
+@torch.library.custom_op("spyre::exx2", mutates_args=(), device_types="spyre")
+def exx2(x: torch.Tensor, exx2Scale: float, useZeroMean: bool) -> torch.Tensor:  # type: ignore[empty-body]
+    pass
+
+
+@exx2.register_fake
+def _(x: torch.Tensor, exx2Scale: float, useZeroMean: bool):
+    return x.new_empty(x.size()[:-1])
+```
+```
+@torch.library.custom_op("spyre::layernormscale", mutates_args=(), device_types="spyre")
+def layernormscale(x: torch.Tensor, eps: float) -> torch.Tensor:  # type: ignore[empty-body]
+    pass
+
+
+@layernormscale.register_fake
+def _(x: torch.Tensor, eps: float) -> torch.Tensor:
+    return x.new_empty(x.size())
+
+
+```
