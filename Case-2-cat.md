@@ -257,7 +257,7 @@ def generate_overwrite(pointers, *, op, dimensions, inputs, outputs, **kwargs):
                           :
 ```
 
-### 8. Run cat.py
+### 8. Run python script
 
 Finally, you can obtain the results.
 ```
