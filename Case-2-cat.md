@@ -31,4 +31,4 @@ Run it on DeepTools:
 DUMP_DIR=dump_deeptools DEEPRT_EXPORT_DIR=${DUMP_DIR} SDSC_REF_DIR=${DUMP_DIR} DTCOMPILER_EXPORT_DIR=${DUMP_DIR} DEEPRT_EXPORT="dsc" COMPILATION_MODE=offline DT_OPT=autopilot=0 DEE_DUMP_GRAPHS=cat DTCOMPILER_KEEP_EXPORT=1 TORCH_SENDNN_TRAIN=0 TORCH_COMPILE_DEBUG=1 FLEX_DEVICE=VFIO FLEX_COMPUTE=SENTIENT python3 examples/cat1.py 2>&1 | tee out
 ```
 
-Find sdsc.json under the dump_deeptools directory.
+Find sdsc.json under the dump_deeptools directory. One can be found in the cat-Ds0 directory for input tensor 1, and the other in the cat-Ds1 directory for input tensor y.
