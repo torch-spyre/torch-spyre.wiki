@@ -33,7 +33,7 @@ DUMP_DIR=dump_deeptools DEEPRT_EXPORT_DIR=${DUMP_DIR} SDSC_REF_DIR=${DUMP_DIR} D
 
 Find sdsc.json under the dump_deeptools directory. One can be found in the cat-Ds0 directory for input tensor 1, and the other in the cat-Ds1 directory for input tensor y. Let's take a look at cat-Ds0/sdsc.json.
 
-Following shows the core part in the SDSC. The "datadscs_" field indicates that this SDSC is for a data op. The "labeledDs_" consists of three blocks: an input piece, an output piece, and an op (STCDPopHBM). STCDPopHBM is the internal op defined in DeepTools.
+Following shows the core part in the SDSC. The "datadscs_" field indicates that this SDSC is for a data op. The "labeledDs_" consists of three blocks: an input piece, an output piece, and an op (STCDPopHBM). STCDPopHBM is the internal op defined in DeepTools. In input and output pieces, you can find the data format, layout dimension order, stick dimension order, etc. The validGap_ represents how many data the piece should be handled in the format of `[[size of copy, rest of the size]]`. For details, please take a look at [DeepTools code](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/a76dedeab68628afef39c988761d217cbb82a171/dcg/dcg_fe/pcfg_gen/stcdpOp.cpp#L2803).
 ```
    "datadscs_" : [ 
         :
