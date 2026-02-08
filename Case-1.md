@@ -8,7 +8,7 @@ patch -p1 < remove.diff
 ```
 
 
-* [Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-gelu)
+* [Gelu](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-gelu)
 * [Mean](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mean)
 * [Mul](https://github.com/torch-spyre/torch-spyre/wiki/Case-1-examples-%E2%80%90-mul)
 
