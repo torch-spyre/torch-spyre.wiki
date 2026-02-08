@@ -28,3 +28,26 @@ compiled_result = compiled(embedding_device).cpu()
      :
 ```
 
+
+Run layernorm.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
+```
+TORCH_COMPILE_DEBUG=1 python layernorm.py
+```
+
+You can find `fx_graph_readable.py` in the generated `torch_compile_debug` directory, which shows that LayerNorm is decomposed into multiple sub-ops, but not in the expected way. Instead, we want LayerNorm to be decomposed into `layernormnorm`, `exx2`, and `layernorm_scale` ops in the FX graph so that they can be directly associated with the corresponding ops defined in the DDL.
+
+```
+    def forward(self, primals_1: "f32[64]", primals_2: "f32[64]", primals_3: "f32[64, 128, 64]"):
+         # File: /home/horie/dt-inductor/torch-spyre/examples/layernorm.py:31 in <lambda>, code: compiled = torch.compile(lambda a: layer_norm_device(a))
+        var_mean = torch.ops.aten.var_mean.correction(primals_3, [2], correction = 0, keepdim = True)
+        getitem: "f32[64, 128, 1]" = var_mean[0]
+        getitem_1: "f32[64, 128, 1]" = var_mean[1];  var_mean = None
+        add: "f32[64, 128, 1]" = torch.ops.aten.add.Tensor(getitem, 1e-05);  getitem = None
+        rsqrt: "f32[64, 128, 1]" = torch.ops.aten.rsqrt.default(add);  add = None
+        sub: "f32[64, 128, 64]" = torch.ops.aten.sub.Tensor(primals_3, getitem_1)
+        mul: "f32[64, 128, 64]" = torch.ops.aten.mul.Tensor(sub, rsqrt);  sub = None
+        mul_1: "f32[64, 128, 64]" = torch.ops.aten.mul.Tensor(mul, primals_1);  mul = primals_1 = None
+        add_1: "f32[64, 128, 64]" = torch.ops.aten.add.Tensor(mul_1, primals_2);  mul_1 = primals_2 = None
+        return (add_1, primals_3, getitem_1, rsqrt)
+```
+
